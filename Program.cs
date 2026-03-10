@@ -1,6 +1,7 @@
-﻿
+
 //1. class kendaraan
 using System;
+using System.Net.Http.Headers;
 
 namespace Pbo2
 {
@@ -96,7 +97,7 @@ namespace Pbo2
     public class KaryawanKontrak : Karyawan
     {
         public int durasiKontrak;
-        public int agensi;
+        public string agensi;
 
         public void perbaruiKontrak()
         {
@@ -168,7 +169,60 @@ namespace Pbo2
 
             Mobil tesMobil = new Mobil();
             tesMobil.NyalakanMesin();
-            tesMobil.Warna = "Merah";
+            tesMobil.TampilkanInfo();
+            tesMobil.Merk = "Innova";
+            tesMobil.jumlahPintu = 4;
+            Console.WriteLine("Merk = " + tesMobil.Merk);
+            Console.WriteLine("Jumlah Pintu = " + tesMobil.jumlahPintu);
+            Console.WriteLine("\n");
+
+            Motor tesMotor = new Motor();
+            tesMotor.PasangKnalpot();
+            tesMotor.TampilkanInfo();
+            tesMotor.NoPlat = "B 34 UTY";
+            tesMotor.jenisRoda = "Ban cacing";
+            Console.WriteLine("No Plat = " + tesMotor.NoPlat);
+            Console.WriteLine("Jenis roda = " + tesMotor.jenisRoda);
+            Console.WriteLine("\n");
+
+            KaryawanTetap tesKartap = new KaryawanTetap();
+            tesKartap.nama = "budi";
+            tesKartap.tunjangan = 7000000;
+            Console.WriteLine("Nama = "+tesKartap.nama);
+            Console.WriteLine("Tunjangan = " + tesKartap.tunjangan);
+            tesKartap.hitungTunjangan();
+            tesKartap.presensi();
+            Console.WriteLine("\n");
+
+            KaryawanKontrak tesKarkon = new KaryawanKontrak();
+            tesKarkon.nama = "jamal";
+            tesKarkon.agensi = "PT cinta sejati";
+            Console.WriteLine("Nama = "+tesKarkon.nama);
+            Console.WriteLine("Agensi = "+tesKarkon.agensi);
+            tesKarkon.presensi();
+            tesKarkon.cekMasaKontrak();
+            Console.WriteLine("\n");
+
+            BuahSayur tesBuahSayur = new BuahSayur();
+            tesBuahSayur.namaBarang = "apel malang";
+            Console.WriteLine("Nama Barang = "+tesBuahSayur.namaBarang);
+            tesBuahSayur.cekKadaluarsa();
+            tesBuahSayur.suhuPenyimpanan = 25;
+            Console.WriteLine("Suhu penyimpanan yang dianjurkan = "+tesBuahSayur.suhuPenyimpanan+" celcius");
+            tesBuahSayur.cekNutrisi();
+            Console.WriteLine("\n");
+
+            Elektronik tesElektronik = new Elektronik();
+            tesElektronik.kodeBarang = "BLNDR123";
+            Console.WriteLine("Kode Barang = "+tesElektronik.kodeBarang);
+            tesElektronik.TampilkanHarga();
+            tesElektronik.daya = 1000;
+            Console.WriteLine("Produk ini membutuhkan daya = "+tesElektronik.daya+" watt");
+            tesElektronik.cetakGaransi();
+
+
+
+
         }
     }
 }
